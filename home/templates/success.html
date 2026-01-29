@@ -1,0 +1,29 @@
+{% extends 'home.html' %}
+{% load static %}
+
+{% block content %}
+<div class="profile-wrapper">
+    <div class="profile-card">
+
+        <p><strong>Name:</strong> {{ profile.full_name }}</p>
+        <p><strong>Email:</strong> {{ profile.email }}</p>
+        <p><strong>Phone:</strong> {{ profile.phone }}</p>
+        <p><strong>Skill:</strong> {{ profile.skill }}</p>
+        <p><strong>Course:</strong> {{ profile.course }}</p>
+
+        {% if profile.profile_pic %}
+            <div class="profile-image">
+                <img src="{{ profile.profile_pic.url }}" alt="Profile Image">
+            </div>
+        {% endif %}
+<a href="{% url 'send_request' profile.pk %}" class="btn btn-primary">
+    Send Request
+</a>
+
+        <a href="{% url 'profile_form' %}" class="edit-btn">
+            Edit profile
+        </a>
+
+    </div>
+</div>
+{% endblock %}

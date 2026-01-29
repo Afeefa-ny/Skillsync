@@ -1,0 +1,33 @@
+{% extends 'home.html' %}
+{% block content %}
+<h1 class="text-center">Skills</h1>
+<hr>
+
+<div class="skills-list" style="display: flex; flex-direction: column; align-items: center; gap: 20px;">
+    {% if skills %}
+        {% for skill in skills %}
+      <div class="card" style="width: 50%; background:linear-gradient(darkcyan,rgb(92, 86, 86)); text-align:center;">
+
+    <!-- Image -->
+    {% if skill.image %}
+        <img src="{{ skill.image.url }}"
+             alt="{{ skill.name }}"
+             style="width:100%; height:200px; object-fit:cover; border-top-left-radius:6px; border-top-right-radius:6px;">
+    {% endif %}
+
+    <div class="card-body">
+        <h5 class="card-title">{{ skill.name }}</h5>
+        <p class="card-text">{{ skill.description }}</p>
+    </div>
+
+</div>
+
+        {% endfor %}
+    {% else %}
+        <p>No skills added yet.</p>
+    {% endif %}
+    <a href="{% url 'courses' %}" class="btn btn-light mt-2"style="background:darkcyan;">View course</a>
+
+</div>
+
+{% endblock %}

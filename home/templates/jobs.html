@@ -1,0 +1,44 @@
+{% extends 'home.html' %}
+{% block content %}
+<h2 class="text-center">Job Opportunities</h2>
+<hr>
+
+<div class="jobs-list" style="display: flex; flex-direction: column; align-items: center; gap: 20px;">
+    {% if jobs %}
+        {% for job in jobs %}
+        <div class="card" style="
+            width: 50%;
+            background: linear-gradient(to right, darkcyan, darkgray);
+            color: black;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            padding: 20px;
+        ">
+            <div class="card-body">
+                <h5 class="card-title">{{ job.job_title }}</h5>
+                <p class="card-text"><strong>Company:</strong> {{ job.company }}</p>
+                <p class="card-text"><strong>Location:</strong> {{ job.location }}</p>
+                <p class="card-text"><strong>Salary:</strong> {{ job.salary }}</p>
+                <p class="card-text"><strong>location:</strong> {{ job.location }}</p>
+
+                
+                {% if job.required_skills.all %}
+                <p><strong>Required Skills:</strong></p>
+                <ul style="list-style: none; padding: 0;">
+                    {% for rs in job.required_skills.all %}
+                        <li>{{ rs.name }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+                
+                <a href="{% url 'contact' %}" class="btn btn-light mt-2" style="background: darkcyan;">Apply</a>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>No jobs available.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

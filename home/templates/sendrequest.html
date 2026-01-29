@@ -1,0 +1,28 @@
+{% extends 'home.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow p-4 text-center">
+
+        <h3 class="mb-3">Send Request</h3>
+
+        <p>
+            You are sending a request to
+            <strong>{{ profile.full_name }}</strong>
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-success">
+                Send Request
+            </button>
+        </form>
+
+        <a href="{% url 'success' profile.pk %}" class="btn btn-secondary mt-3">
+            Back to Profile
+        </a>
+
+    </div>
+</div>
+{% endblock %}

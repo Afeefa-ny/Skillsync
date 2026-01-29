@@ -1,0 +1,26 @@
+
+{% extends 'home.html' %}
+{% block content %}
+{% load crispy_forms_tags %}
+ <h2 class="text-center mb-4">Apply for a Job</h2>
+    <hr>
+<div class="container mt-5">
+   
+
+    {% if success %}
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        🎉 Your  job application has been applied successfully!
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data" class="card p-4 shadow">
+        {% csrf_token %}
+        {{ form|crispy }}
+        <button type="submit" class="btn  mt-3" style="background-color: darkcyan;">Apply</button>
+    </form>
+</div>
+
+{% endblock %}
